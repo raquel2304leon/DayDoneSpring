@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>DayDone - Lista de Tareas</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        h1 { color: #1F4E79; }
+        table { border-collapse: collapse; width: 100%; }
+        th { background: #1F4E79; color: white; padding: 10px; }
+        td { border: 1px solid #ccc; padding: 8px; }
+        tr:nth-child(even) { background: #f2f2f2; }
+        a { color: #1F4E79; }
+        .btn { padding: 6px 12px; border: none; cursor: pointer; border-radius: 4px; }
+        .btn-danger { background: #c0392b; color: white; }
+        .btn-edit { background: #2E75B6; color: white; }
+        .btn-new { background: #1F4E79; color: white; text-decoration: none; padding: 8px 16px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<h1>DayDone - Gestion de Tareas</h1>
+<a href="/nueva" class="btn-new">+ Nueva Tarea</a>
+<br><br>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Titulo</th>
+        <th>Descripcion</th>
+        <th>Fecha</th>
+        <th>Prioridad</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+    </tr>
+    <tr th:each="tarea : ${tareas}">
+        <td th:text="${tarea.id}"></td>
+        <td th:text="${tarea.titulo}"></td>
+        <td th:text="${tarea.descripcion}"></td>
+        <td th:text="${tarea.fecha}"></td>
+        <td th:text="${tarea.prioridad}"></td>
+        <td th:text="${tarea.estado}"></td>
+        <td>
+            <a th:href="@{/editar/{id}(id=${tarea.id})}" class="btn btn-edit">Editar</a>
+            <a th:href="@{/eliminar/{id}(id=${tarea.id})}" class="btn btn-danger">Eliminar</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

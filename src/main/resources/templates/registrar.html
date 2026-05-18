@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>DayDone - Registrar Tarea</title>
+    <style>
+        body { font-family: Arial; max-width: 500px; margin: 40px auto; }
+        h1 { color: #1F4E79; }
+        input, select, textarea { width: 100%; padding: 8px; margin: 6px 0 14px; box-sizing: border-box; }
+        button { background: #1F4E79; color: white; padding: 10px 24px; border: none; cursor: pointer; border-radius: 4px; }
+        a { color: #1F4E79; }
+    </style>
+</head>
+<body>
+<h1>Registrar Tarea</h1>
+
+<form action="/guardar" method="post" th:object="${tarea}">
+    <input type="hidden" th:field="*{id}" />
+
+    <label>Titulo:</label>
+    <input type="text" th:field="*{titulo}" required />
+
+    <label>Descripcion:</label>
+    <textarea th:field="*{descripcion}" rows="3"></textarea>
+
+    <label>Fecha:</label>
+    <input type="date" th:field="*{fecha}" />
+
+    <label>Prioridad:</label>
+    <select th:field="*{prioridad}">
+        <option value="Alta">Alta</option>
+        <option value="Media">Media</option>
+        <option value="Baja">Baja</option>
+    </select>
+
+    <label>Estado:</label>
+    <select th:field="*{estado}">
+        <option value="Pendiente">Pendiente</option>
+        <option value="En progreso">En progreso</option>
+        <option value="Completada">Completada</option>
+    </select>
+
+    <button type="submit">Guardar Tarea</button>
+</form>
+
+<br><a href="/">Volver a la lista</a>
+</body>
+</html>
